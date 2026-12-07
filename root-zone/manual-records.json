@@ -38,7 +38,7 @@
     "owner": "email (DMARC)",
     "ttl": 60,
     "values": [
-      "\"v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:support@diyaccounting.co.uk\""
+      "\"v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:support@diyaccounting.co.uk,mailto:rua@dmarc.diyaccounting.co.uk\""
     ]
   },
   {
