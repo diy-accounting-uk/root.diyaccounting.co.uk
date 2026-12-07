@@ -243,11 +243,12 @@ public class RootDnsStack extends Stack {
                 .domainName("gv-5364v5fcj5bxln.dv.googlehosted.com")
                 .build();
 
-        // DMARC reports go to the support mailbox; p=quarantine sends a failing message to spam
+        // p=reject tells receivers to refuse mail that fails DMARC; fo=1 asks for a failure report when SPF or DKIM
+        // fails, and rua sends the aggregate reports to the support mailbox.
         TxtRecord.Builder.create(this, "DmarcDiyaccounting")
                 .zone(zone)
                 .recordName("_dmarc")
-                .values(List.of("v=DMARC1; p=quarantine; rua=mailto:support@diyaccounting.co.uk"))
+                .values(List.of("v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:support@diyaccounting.co.uk"))
                 .ttl(Duration.seconds(60))
                 .build();
 
