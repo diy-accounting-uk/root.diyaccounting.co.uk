@@ -415,6 +415,7 @@ jobs:
           fi
 
       - name: Deploy RootDnsStack (CDK)
+        timeout-minutes: 15
         run: |
           echo "Deploying stack: root-RootDnsStack"
           echo "CI gateway domain: $CI_GATEWAY_CLOUDFRONT_DOMAIN"
@@ -462,6 +463,7 @@ jobs:
           DELEGATE_ACCOUNTS: "367191799875,972912397388,283165661847,064390746177"
 
       - name: Deploy ci-root-ApexStack (CDK)
+        timeout-minutes: 15
         run: |
           echo "Deploying stack: ci-root-ApexStack"
           cd cdk-root \
@@ -474,6 +476,7 @@ jobs:
           ;
 
       - name: Deploy prod-root-ApexStack (CDK)
+        timeout-minutes: 15
         run: |
           echo "Deploying stack: prod-root-ApexStack"
           cd cdk-root \
@@ -518,6 +521,7 @@ jobs:
           echo "eu-west-2 CDK bootstrap asset bucket ${BUCKET} exists."
 
       - name: Deploy root-CostReportingStack (CDK)
+        timeout-minutes: 15
         run: |
           echo "Deploying stack: root-CostReportingStack"
           cd cdk-root \
@@ -530,6 +534,7 @@ jobs:
           ;
 
       - name: Deploy root-CostReportingUE1Stack (CDK)
+        timeout-minutes: 15
         run: |
           echo "Deploying stack: root-CostReportingUE1Stack"
           cd cdk-root \
