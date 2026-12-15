@@ -2,6 +2,7 @@
 name: orient-ledger
 description: "Read before any change, test, workflow or plan in ../ledger.diyaccounting.co.uk (the DIYA Ledger product site at ledger.diyaccounting.co.uk, S3 and CloudFront in the ledger AWS account): which of that repository's docs and skills to follow in place of this repository's CLAUDE.md."
 ---
+
 <!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
 <!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
 
