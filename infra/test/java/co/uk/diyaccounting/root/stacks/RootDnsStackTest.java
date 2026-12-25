@@ -90,7 +90,7 @@ class RootDnsStackTest {
     }
 
     @Test
-    void publishesADmarcRecordThatRejectsFailingMailAndReportsToSupportAndTheReportIntake() {
+    void publishesADmarcRecordThatRejectsFailingMailAndReportsToTheReportIntakeAlone() {
         Template template = Template.fromStack(synthRootDnsStack("ci.cloudfront.net", "prod.cloudfront.net"));
 
         template.hasResourceProperties(
@@ -105,7 +105,7 @@ class RootDnsStackTest {
                                 "60",
                                 "ResourceRecords",
                                 List.of(
-                                        "\"v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:support@diyaccounting.co.uk,mailto:rua@dmarc.diyaccounting.co.uk\""))));
+                                        "\"v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:rua@dmarc.diyaccounting.co.uk\""))));
     }
 
     @Test

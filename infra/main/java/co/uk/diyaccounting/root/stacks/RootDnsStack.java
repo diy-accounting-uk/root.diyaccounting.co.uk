@@ -244,15 +244,14 @@ public class RootDnsStack extends Stack {
                 .build();
 
         // p=reject tells receivers to refuse mail that fails DMARC; fo=1 asks for a failure report when SPF or DKIM
-        // fails, and rua sends the aggregate reports to the support mailbox. The reports also go to
-        // rua@dmarc.diyaccounting.co.uk, the address whose mail server (an MX record that the submit
-        // repository's email stack writes) feeds the weekly report check.
+        // fails, and rua sends the aggregate reports to rua@dmarc.diyaccounting.co.uk, the address whose mail
+        // server (an MX record that the submit repository's email stack writes) feeds the daily report check.
         TxtRecord.Builder.create(this, "DmarcDiyaccounting")
                 .zone(zone)
                 .recordName("_dmarc")
                 .values(
                         List.of(
-                                "v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:support@diyaccounting.co.uk,mailto:rua@dmarc.diyaccounting.co.uk"))
+                                "v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:rua@dmarc.diyaccounting.co.uk"))
                 .ttl(Duration.seconds(60))
                 .build();
 
