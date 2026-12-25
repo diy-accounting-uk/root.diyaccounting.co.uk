@@ -95,17 +95,15 @@ class RootDnsStackTest {
 
         template.hasResourceProperties(
                 "AWS::Route53::RecordSet",
-                Match.objectLike(
-                        Map.of(
-                                "Name",
-                                "_dmarc.diyaccounting.co.uk.",
-                                "Type",
-                                "TXT",
-                                "TTL",
-                                "60",
-                                "ResourceRecords",
-                                List.of(
-                                        "\"v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:rua@dmarc.diyaccounting.co.uk\""))));
+                Match.objectLike(Map.of(
+                        "Name",
+                        "_dmarc.diyaccounting.co.uk.",
+                        "Type",
+                        "TXT",
+                        "TTL",
+                        "60",
+                        "ResourceRecords",
+                        List.of("\"v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:rua@dmarc.diyaccounting.co.uk\""))));
     }
 
     @Test

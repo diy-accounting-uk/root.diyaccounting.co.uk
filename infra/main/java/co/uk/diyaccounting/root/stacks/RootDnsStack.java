@@ -249,9 +249,7 @@ public class RootDnsStack extends Stack {
         TxtRecord.Builder.create(this, "DmarcDiyaccounting")
                 .zone(zone)
                 .recordName("_dmarc")
-                .values(
-                        List.of(
-                                "v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:rua@dmarc.diyaccounting.co.uk"))
+                .values(List.of("v=DMARC1; p=reject; pct=100; fo=1; rua=mailto:rua@dmarc.diyaccounting.co.uk"))
                 .ttl(Duration.seconds(60))
                 .build();
 
